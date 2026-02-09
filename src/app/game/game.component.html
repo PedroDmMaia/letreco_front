@@ -1,0 +1,68 @@
+<div class="game">
+  <header class="header">
+    <h1>Letreco</h1>
+    <p class="subtitle">
+      {{ seed() != null ? 'Palavra aleatória' : 'Palavra do dia' }} — até {{ maxAttempts }} tentativas
+    </p>
+    <button type="button" class="btn-change-word" (click)="changeWord()">
+      Mudar palavra
+    </button>
+  </header>
+
+  @if (errorMessage()) {
+    <div class="error">{{ errorMessage() }}</div>
+  }
+
+  @if (gameOver() === 'win') {
+    <div class="result win">Parabéns! Você acertou!</div>
+  }
+  @if (gameOver() === 'lose') {
+    <div class="result lose">
+      Fim de jogo.
+      {{ seed() != null ? 'Clique em "Mudar palavra" para jogar de novo.' : 'Tente de novo amanhã!' }}
+    </div>
+  }
+
+  <div class="board">
+    @for (row of rowsArray; track row) {
+      <div class="row">
+        @for (col of colsArray; track col) {
+          <div
+            class="cell"
+            [class.correct]="getFeedback(row, col) === 'correct'"
+            [class.present]="getFeedback(row, col) === 'present'"
+            [class.absent]="getFeedback(row, col) === 'absent'"
+            [class.current]="row === attempts().length && getLetter(row, col)"
+          >
+            {{ getLetter(row, col) }}
+          </div>
+        }
+      </div>
+    }
+  </div>
+
+  <div class="keyboard">
+    @for (row of keyboardRows; track row) {
+      <div class="keyboard-row">
+        @if (row === keyboardRows[2]) {
+          <button type="button" class="key key-enter" (click)="submitGuess()">Enter</button>
+        }
+        @for (key of row; track key) {
+          <button
+            type="button"
+            class="key"
+            [class.correct]="getKeyState(key) === 'correct'"
+            [class.present]="getKeyState(key) === 'present'"
+            [class.absent]="getKeyState(key) === 'absent'"
+            (click)="addLetter(key)"
+          >
+            {{ key }}
+          </button>
+        }
+        @if (row === keyboardRows[2]) {
+          <button type="button" class="key key-backspace" (click)="removeLetter()">⌫</button>
+        }
+      </div>
+    }
+  </div>
+</div>
