@@ -23,12 +23,27 @@ Ou, a partir da pasta do front (onde está o `angular.json`):
 `git init && git remote add origin <url-do-repo-front> && git add . && git commit -m "chore: init front only" && git push -u origin main --force`  
 (use `--force` só se o repo for só do front e você quiser reescrever o histórico.)
 
+## URL do backend (.env e deploy)
+
+A URL da API fica no **`.env`** na raiz do projeto:
+
+```env
+API_URL=https://letreco-back.onrender.com
+```
+
+- **Local:** o script `scripts/set-env.js` lê o `.env` e gera `src/app/env.ts` antes do build. Use `.env.example` como modelo se não tiver `.env`.
+- **Deploy (Vercel):** defina a variável de ambiente no projeto para o build usar a URL correta.
+
 ## Deploy na Vercel
 
 1. Conecte este repositório no [Vercel](https://vercel.com).
 2. **Root Directory:** deixe em branco (a raiz já é o app).
-3. Build e output vêm do `vercel.json` (já configurado).
-4. (Opcional) Variável **`API_URL`** ou URL do backend se o jogo usar API em produção.
+3. **Variáveis de ambiente:** em **Settings → Environment Variables** adicione:
+   - **Name:** `API_URL`
+   - **Value:** `https://letreco-back.onrender.com`
+   - **Environment:** Production (e Preview se quiser).
+4. O comando de build (`npm run build`) já roda `node scripts/set-env.js` antes do `ng build`, então o `API_URL` da Vercel será usado no build.
+5. Build e output vêm do `vercel.json` (já configurado).
 
 ## Development server
 
